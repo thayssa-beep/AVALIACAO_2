@@ -1,0 +1,46 @@
+livros = []
+
+# Função para cadastrar um livro
+def cadastrar():
+    titulo = input("Digite o título do livro: ")
+    autor = input("Digite o autor do livro: ")
+    ano = input("Digite o ano de publicação: ")
+    ISBN = int(input("Digite o ISBN do livro: "))
+
+    livro = {
+        "isbn": ISBN,
+        "titulo": titulo,
+        "autor": autor,
+        "ano": ano,
+        "status": "disponível"
+    }
+
+    livros.append(livro)
+    print("\nLivro cadastrado com sucesso!")
+
+# Função para emprestar um livro
+def emprestar_livro():
+    isbn = int(input("Digite o ISBN do livro: "))
+    for livro in livros:
+        if livro["isbn"] == isbn:
+            if livro["status"] == "disponível":
+                livro["status"] = "emprestado"
+                print("\nEmpréstimo realizado com sucesso!")
+            else:
+                print("\nLivro indisponível. Ele já está emprestado.")
+            return
+    print("\nLivro não encontrado.")
+
+# Função para devolver um livro
+def devolver_livro():
+    isbn = int(input("Digite o ISBN do livro: "))
+    for livro in livros:
+        if livro["isbn"] == isbn:
+            if livro["status"] == "emprestado":
+                livro["status"] = "disponível"
+                print("\nLivro devolvido com sucesso!")
+            else:
+                print("\nEsse livro já está disponível.")
+            return
+    print("\nLivro não encontrado.")
+    
