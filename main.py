@@ -38,7 +38,7 @@ def cadastrar():
     }
 
     livros.append(livro)
-    
+    salvar_livros()
 
     print("\nLivro cadastrado com sucesso!")
 
@@ -49,7 +49,7 @@ def emprestar_livro():
         if livro["isbn"] == isbn:
             if livro["status"] == "disponível":
                 livro["status"] = "emprestado"
-                
+                salvar_livros()
 
                 print("\nEmpréstimo realizado com sucesso!")
             else:
@@ -64,7 +64,7 @@ def devolver_livro():
         if livro["isbn"] == isbn:
             if livro["status"] == "emprestado":
                 livro["status"] = "disponível"
-               
+                salvar_livros()
                 
                 print("\nLivro devolvido com sucesso!")
             else:
@@ -175,7 +175,7 @@ def menu_biblioteca():
             print("\nOpção inválida.")
 
 # Início do programa
-
+carregar_livros()
 menu_biblioteca()
 
 
