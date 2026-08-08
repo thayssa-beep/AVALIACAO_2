@@ -1,4 +1,26 @@
+import csv
 livros = []
+
+# Função para salvar os livros no arquivo csv
+def salvar_livros():
+    with open("livros.csv", "w", newline="", encoding="utf-8") as arquivo:
+        campos = ["isbn", "titulo", "autor", "ano", "status"]
+
+        escritor = csv.DictWriter(arquivo, fieldnames=campos)
+
+        escritor.writeheader()
+
+        for livro in livros:
+            escritor.writerow(livro)
+
+# Função para carregar os livros do arquivo csv
+def carregar_livros():
+    with open("livros.csv", "r", newline="", encoding="utf-8") as arquivo:
+        leitor = csv.DictReader(arquivo)
+
+        for livro in leitor:
+            livro["isbn"] = int(livro["isbn"])
+            livros.append(livro)
 
 # Função para cadastrar um livro
 def cadastrar():
@@ -16,6 +38,8 @@ def cadastrar():
     }
 
     livros.append(livro)
+    
+
     print("\nLivro cadastrado com sucesso!")
 
 # Função para emprestar um livro
@@ -25,6 +49,8 @@ def emprestar_livro():
         if livro["isbn"] == isbn:
             if livro["status"] == "disponível":
                 livro["status"] = "emprestado"
+                
+
                 print("\nEmpréstimo realizado com sucesso!")
             else:
                 print("\nLivro indisponível. Ele já está emprestado.")
@@ -38,6 +64,8 @@ def devolver_livro():
         if livro["isbn"] == isbn:
             if livro["status"] == "emprestado":
                 livro["status"] = "disponível"
+               
+                
                 print("\nLivro devolvido com sucesso!")
             else:
                 print("\nEsse livro já está disponível.")
@@ -145,6 +173,10 @@ def menu_biblioteca():
 
         else:
             print("\nOpção inválida.")
+
+# Início do programa
+
+menu_biblioteca()
 
 
 
